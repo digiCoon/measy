@@ -1,3 +1,25 @@
+<table><tr><td>
+
+## About this fork
+
+M'easy started as an idea of mine and was built as a team project by
+[daniekCodes](https://github.com/daniekCodes),
+[doSosCode](https://github.com/doSosCode),
+[echooh](https://github.com/echooh) and
+[digiCoon](https://github.com/digiCoon) (me).
+Original repository: [daniekCodes/measy](https://github.com/daniekCodes/measy)
+
+**My changes in this fork:**
+
+- Replaced identifiers that resembled a third-party trademark with neutral names
+- Added missing dependencies
+- Fixed missing quotes in the edit form
+
+**My part in the team project:** the data access layer with SQLAlchemy
+(CRUD queries for all tables), soft delete and work on the data models.
+
+</td></tr></table>
+
 # M'easy – Centralized Group Appointment Management
 
 **M'easy** is a centralized web platform designed to solve the challenges of unorganized group coordination and information loss within traditional chat histories. The application provides a structured environment for creating, voting on, managing, and finalizing group appointments.
