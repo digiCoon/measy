@@ -50,28 +50,28 @@
                             <div class="row g-2 mb-2">
                                 <div class="col-md-8">
                                   <label class="form-label">Straße</label>
-                                  <input type="text" name="street" class="form-control" value={{location.street or ""}}>
+                                  <input type="text" name="street" class="form-control" value="{{location.street or ''}}">
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label">Hausnummer</label>
-                                    <input type="text" name="housenumber" class="form-control" value={{location.house_number or ""}}>
+                                    <input type="text" name="housenumber" class="form-control" value="{{location.house_number or ''}}">
                                 </div>
                             </div>
                             <div class="row g-2">
                                 <div class="col-md-4">
                                     <label class="form-label">PLZ</label>
-                                    <input type="text" name="plz" class="form-control" value={{location.postal_code or ""}}>
+                                    <input type="text" name="plz" class="form-control" value="{{location.postal_code or ''}}">
                                 </div>
                                 <div class="col-md-8">
                                     <label class="form-label">Ort</label>
-                                    <input type="text" name="city" class="form-control" value={{location.city or ""}}>
+                                    <input type="text" name="city" class="form-control" value="{{location.city or ''}}">
                                 </div>
                             </div>
                         </div>
 
                         <div id="online_placeholder" class="mb-4" style="display: {% if location.meeting_type == "virtual" %}block;{% else %}none;{% endif %}">
                             <label class="form-label">Meeting-Link</label>
-                            <input type="url" name="meeting_link" class="form-control" value={{location.virtual_location or ""}}>
+                            <input type="url" name="meeting_link" class="form-control" value="{{location.virtual_location or ''}}">
                         </div>
 
                         <hr class="mb-4">
@@ -115,11 +115,11 @@
                             {% set choice = choices[i] if choices[i] else None %}
                                 <div class="row g-2 mb-2">
                                     <div class="col-md-4"><input type="date" name="option{{ "n"~i if not choice else choice.id }}_date"
-                                                                             class="form-control" value={{ "" if not choice else choice.date }}></div>
+                                                                             class="form-control" value="{{ '' if not choice else choice.date }}"></div>
                                     <div class="col-md-4"><input type="time" name="option{{ "n"~i if not choice else choice.id }}_start"
-                                                                             class="form-control" value={{ "" if not choice else choice.start_time.strftime('%H:%M')}}></div>
+                                                                             class="form-control" value="{{ '' if not choice else choice.start_time.strftime('%H:%M')}}"></div>
                                     <div class="col-md-4"><input type="time" name="option{{ "n"~i if not choice else choice.id }}_end"
-                                                                             class="form-control" value={{ "" if not choice else choice.end_time.strftime('%H:%M')}}></div>
+                                                                             class="form-control" value="{{ '' if not choice else choice.end_time.strftime('%H:%M')}}"></div>
                                 </div>
                             {% endfor %}
                         </div>
