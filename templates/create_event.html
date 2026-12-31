@@ -78,9 +78,9 @@
                                    onchange="meeting_toggle()">
                             <label for="meet_fixed" class="me-3">Festes Datum</label>
 
-                            <input type="radio" name="meeting_type" id="meet_doodle" value="doodle_meeting"
+                            <input type="radio" name="meeting_type" id="meet_poll" value="poll_meeting"
                                    onchange="meeting_toggle()">
-                            <label for="meet_doodle">Abstimmung</label>
+                            <label for="meet_poll">Abstimmung</label>
 
                             <input type="radio" name="meeting_type" id="meet_none" value="none"
                                    onchange="meeting_toggle()" checked>
@@ -104,7 +104,7 @@
                             </div>
                         </div>
 
-                        <div id="doodle_placeholder" class="mb-4" style="display: none;">
+                        <div id="poll_placeholder" class="mb-4" style="display: none;">
                             <label class="form-label fw-bold">Optionen für die Abstimmung</label>
                             {% for i in range(1, 4) %}
                                 <div class="row g-2 mb-2">

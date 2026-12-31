@@ -82,9 +82,9 @@
                                 onchange="meeting_toggle()" {% if event.start_datetime %}checked{% endif %}>
                             <label for="meet_fixed" class="me-3">Festes Datum</label>
 
-                            <input type="radio" name="meeting_type" id="meet_doodle" value="doodle_meeting"
+                            <input type="radio" name="meeting_type" id="meet_poll" value="poll_meeting"
                                      onchange="meeting_toggle()" {% if not event.start_datetime and poll %}checked{% endif %}>
-                            <label for="meet_doodle" class="me-3">Abstimmung</label>
+                            <label for="meet_poll" class="me-3">Abstimmung</label>
 
                             <input type="radio" name="meeting_type" id="meet_none" value="none"
                                    onchange="meeting_toggle()"
@@ -109,7 +109,7 @@
                             </div>
                         </div>
 
-                        <div id="doodle_placeholder" class="mb-4" style="display: {% if poll %} block {% else %} none {% endif %};">
+                        <div id="poll_placeholder" class="mb-4" style="display: {% if poll %} block {% else %} none {% endif %};">
                             <label class="form-label fw-bold">Optionen für die Abstimmung</label>
                             {% for i in range(3) %}
                             {% set choice = choices[i] if choices[i] else None %}

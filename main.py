@@ -6,7 +6,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import re
 
 @dataclass
-class DoodleVote:
+class PollVote:
     date: datetime
     count_votes: int
 
@@ -183,7 +183,7 @@ def get_appointment(user_id, appointment_id):
         if attendance.appointment_id == appointment.id:
             # appointment = attendance
             attendance_status = attendance.status_attend
-    options = show_doodle(appointment.id)
+    options = show_poll(appointment.id)
     location = queries.get_location_by_id(appointment.location_id)
     poll = queries.get_poll_by_appointment_id(appointment.id)
     choices = []
@@ -282,7 +282,7 @@ def set_fixed_date(user_id, appointment_id):
                            total_invited=total_invited
                            )
      
-def show_doodle(appointment_id):
+def show_poll(appointment_id):
     options = []
     # no poll created 
     poll = queries.get_poll_by_id(appointment_id)
@@ -291,7 +291,7 @@ def show_doodle(appointment_id):
         for choice in choices:
             votes = queries.get_votes_by_choice(choice.id)
             numVotes = len(votes)
-            options.append(DoodleVote(choice.label, numVotes))
+            options.append(PollVote(choice.label, numVotes))
     return options
 
 @app.route('/users/<user_id>/appointments/<appointment_id>/vote', methods=['POST'])
